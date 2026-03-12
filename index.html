@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uno Platform - Framework Presentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Inter:wght@400;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sarabun', 'Inter', sans-serif;
+    background: #0f0f1a;
+    color: #fff;
+  }
+
+  .slide {
+    width: 1280px;
+    min-height: 720px;
+    margin: 0 auto 40px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===== SLIDE 1: COVER ===== */
+  .slide-cover {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px;
+  }
+  .slide-cover .logo {
+    font-size: 80px;
+    margin-bottom: 20px;
+  }
+  .slide-cover h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+  }
+  .slide-cover .subtitle {
+    font-size: 24px;
+    color: #a0aec0;
+    margin-bottom: 8px;
+  }
+  .slide-cover .tagline {
+    font-size: 18px;
+    color: #4facfe;
+    margin-top: 32px;
+    padding: 12px 32px;
+    border: 1px solid #4facfe;
+    border-radius: 50px;
+    display: inline-block;
+  }
+  .slide-cover .dots {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(circle, #4facfe22 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  /* ===== SLIDE HEADER ===== */
+  .slide-header {
+    padding: 40px 60px 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .slide-number {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: #000;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .slide-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .slide-title span {
+    color: #4facfe;
+  }
+  .slide-subtitle-text {
+    font-size: 16px;
+    color: #718096;
+    margin-top: 4px;
+  }
+
+  /* ===== CONTENT SLIDES ===== */
+  .slide-content {
+    background: linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 100%);
+    padding-bottom: 40px;
+  }
+  .slide-body {
+    padding: 0 60px;
+    flex: 1;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-blue { border-left: 4px solid #4facfe; }
+  .card-green { border-left: 4px solid #48bb78; }
+  .card-purple { border-left: 4px solid #9f7aea; }
+  .card-orange { border-left: 4px solid #f6ad55; }
+  .card-red { border-left: 4px solid #fc8181; }
+
+  .card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #e2e8f0;
+  }
+  .card p, .card li {
+    font-size: 15px;
+    color: #a0aec0;
+    line-height: 1.7;
+  }
+  .card ul { padding-left: 20px; }
+
+  /* ===== GRID ===== */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  /* ===== BADGE ===== */
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 4px;
+  }
+  .badge-blue { background: #2b6cb022; color: #63b3ed; border: 1px solid #4facfe44; }
+  .badge-green { background: #2f855a22; color: #68d391; border: 1px solid #48bb7844; }
+  .badge-red { background: #c5303022; color: #fc8181; border: 1px solid #fc818144; }
+  .badge-purple { background: #6b46c122; color: #b794f4; border: 1px solid #9f7aea44; }
+
+  /* ===== TABLE ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th {
+    background: rgba(79,172,254,0.2);
+    color: #4facfe;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 10px 16px;
+    color: #a0aec0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  tr:hover td { background: rgba(255,255,255,0.03); }
+
+  /* ===== CODE BLOCK ===== */
+  .code-block {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #e6edf3;
+    line-height: 1.6;
+    margin: 12px 0;
+  }
+  .code-keyword { color: #ff7b72; }
+  .code-string { color: #a5d6ff; }
+  .code-comment { color: #8b949e; font-style: italic; }
+  .code-class { color: #ffa657; }
+
+  /* ===== HIGHLIGHT BOX ===== */
+  .highlight-box {
+    background: linear-gradient(135deg, #4facfe11, #00f2fe11);
+    border: 1px solid #4facfe33;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .highlight-box .number {
+    font-size: 48px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .highlight-box .label {
+    font-size: 14px;
+    color: #718096;
+    margin-top: 4px;
+  }
+
+  /* ===== FOOTER ===== */
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 60px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 12px;
+    color: #4a5568;
+  }
+
+  /* ===== SECTION DIVIDER ===== */
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #4facfe;
+    margin-bottom: 8px;
+  }
+
+  /* ===== COMPARISON ===== */
+  .vs-box {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .vs-uno {
+    flex: 1;
+    background: linear-gradient(135deg, #4facfe11, #00f2fe11);
+    border: 1px solid #4facfe33;
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .vs-flutter {
+    flex: 1;
+    background: linear-gradient(135deg, #54d8f011, #01579b11);
+    border: 1px solid #01579b33;
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .vs-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .vs-uno .vs-title { color: #4facfe; }
+  .vs-flutter .vs-title { color: #54d8f0; }
+
+  /* ===== STEP ===== */
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: #000;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content h4 { color: #e2e8f0; font-size: 16px; margin-bottom: 4px; }
+  .step-content p { color: #a0aec0; font-size: 14px; line-height: 1.6; }
+
+  @media print {
+    body { background: #0f0f1a; }
+    .slide { margin-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== SLIDE 1: COVER ===== -->
+<div class="slide slide-cover">
+  <div class="dots"></div>
+  <div class="logo">🖥️</div>
+  <h1>Uno Platform</h1>
+  <p class="subtitle">Cross-Platform Application Framework</p>
+  <p style="color:#718096; font-size:16px; margin-top:8px;">
+    สร้าง App บน Android, iOS, Windows, Web ด้วยโค้ดเดียว
+  </p>
+  <div class="tagline">Mobile App Development Framework Analysis</div>
+  <p style="color:#4a5568; font-size:14px; margin-top:48px;">Pongpawee &nbsp;|&nbsp; SmartHealth Demo App</p>
+</div>
+
+<!-- ===== SLIDE 2: AGENDA ===== -->
+<div class="slide slide-content">
+  <div class="slide-header">
+    <div class="slide-number">2</div>
+    <div>
+      <div class="slide-title">Agenda <span>— สิ่งที่จะนำเสนอ</span></div>
+    </div>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div class="card card-blue">
+        <h3>01 &nbsp; Introduction</h3>
+        <p>ภาพรวมของ Uno Platform คืออะไร ทำไมถึงมี และใช้กับงานประเภทไหน</p>
+      </div>
+      <div class="card card-green">
+        <h3>02 &nbsp; Installation & Setup</h3>
+        <p>ขั้นตอนการติดตั้งแบบ step-by-step ตั้งแต่ต้นจนถึง Hello World บน Android</p>
+      </div>
+      <div class="card card-purple">
+        <h3>03 &nbsp; Application Demo</h3>
+        <p>Demo app "SmartHealth" — บันทึกน้ำหนัก, น้ำดื่ม, ออกกำลังกาย พร้อม API</p>
+      </div>
+      <div class="card card-orange">
+        <h3>04 &nbsp; Framework Analysis</h3>
+        <p>วิเคราะห์ Architecture, เปรียบเทียบกับ Flutter, จุดแข็ง-จุดอ่อน</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:8px; background: rgba(79,172,254,0.05); border-color: #4facfe22;">
+      <p style="text-align:center; color:#718096;">
+        🎯 &nbsp; เป้าหมาย: เข้าใจ Uno Platform และสามารถเลือกใช้ได้อย่างเหมาะสม
+      </p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Uno Platform Presentation</span>
+    <span>Slide 2 / 12</span>
+  </div>
+</div>
+
+<!-- ===== SLIDE 3: WHAT IS UNO PLATFORM ===== -->
+<div class="slide slide-content">
+  <div class="slide-header">
+    <div class="slide-number">3</div>
+    <div>
+      <div class="slide-title">Introduction <span>— Uno Platform คืออะไร?</span></div>
+    </div>
+  </div>
+  <div class="slide-body">
+    <div class="card card-blue" style="margin-bottom:20px;">
+      <p style="font-size:16px; line-height:1.8; color:#e2e8f0;">
+        <strong>Uno Platform</strong> คือ open-source framework สำหรับสร้าง <strong>cross-platform application</strong>
+        โดยใช้ภาษา <strong>C#</strong> และ <strong>XAML</strong> หรือ <strong>Blazor</strong>
+        สามารถ deploy บน Android, iOS, Windows, macOS, Web (WASM) และ Linux ด้วย codebase เดียวกัน
+      </p>
+    </div>
+    <div class="grid-3">
+      <div class="highlight-box">
+        <div class="number">7+</div>
+        <div class="label">Platforms รองรับ</div>
+      </div>
+      <div class="highlight-box">
+        <div class="number">C#</div>
+        <div class="label">ภาษาหลัก</div>
+      </div>
+      <div class="highlight-box">
+        <div class="number">2018</div>
+        <div class="label">ปีที่ก่อตั้ง</div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card card-green">
+        <h3>🎯 จุดเด่น</h3>
+        <ul>
+          <li>Write Once, Run Anywhere</li>
+          <li>ใช้ WinUI 3 API มาตรฐาน</li>
+          <li>รองรับ .NET ecosystem เต็มรูปแบบ</li>
+          <li>Hot Reload ระหว่าง Development</li>
+        </ul>
+      </div>
+      <div class="card card-purple">
+        <h3>🏢 ผู้พัฒนา</h3>
+        <ul>
+          <li>บริษัท nventive (Montreal, Canada)</li>
+          <li>Open Source บน GitHub</li>
+          <li>ใช้ในองค์กรระดับ Enterprise</li>
+          <li>Community ที่กำลังเติบโต</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Uno Platform Presentation</span>
+    <span>Slide 3 / 12</span>
+  </div>
+</div>
+
+<!-- ===== SLIDE 4: ARCHITECTURE ===== -->
+<div class="slide slide-content">
+  <div class="slide-header">
+    <div class="slide-number">4</div>
+    <div>
+      <div class="slide-title">Architecture <span>— โครงสร้างและหลักการทำงาน</span></div>
+    </div>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div>
+        <div class="card card-blue">
+          <h3>📐 Core Architecture</h3>
+          <ul>
+            <li><strong>Shared Project:</strong> UI + Business Logic รวมกัน</li>
+            <li><strong>Platform Head:</strong> Android, iOS, WASM ฯลฯ</li>
+            <li><strong>Uno.UI:</strong> render XAML บนทุก platform</li>
+            <li><strong>Skia Renderer:</strong> ใช้ canvas-based rendering</li>
+          </ul>
+        </div>
+        <div class="card card-purple">
+          <h3>🏗️ Design Patterns</h3>
+          <ul>
+            <li><strong>MVUX:</strong> Model-View-Update eXtended</li>
+            <li><strong>MVVM:</strong> Model-View-ViewModel</li>
+            <li><strong>Dependency Injection</strong> built-in</li>
+            <li><strong>Navigation</strong> ผ่าน INavigator</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="card card-green">
+          <h3>📁 Project Structure</h3>
+          <div class="code-block">
+SmartHealth/
+├── <span class="code-class">Platforms/</span>
+│   └── Android/
+├── <span class="code-class">Presentation/</span>
+│   ├── LoginPage.xaml
+│   ├── LoginModel.cs
+│   ├── DashboardPage.xaml
+│   └── ...
+├── <span class="code-class">Services/</span>
+│   └── ApiService.cs
+├── <span class="code-class">Models/</span>
+│   └── HealthModels.cs
+└── App.xaml
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Uno Platform Presentation</span>
+    <span>Slide 4 / 12</span>
+  </div>
+</div>
+
+<!-- ===== SLIDE 5: SYSTEM REQUIREMENTS ===== -->
+<div class="slide slide-content">
+  <div class="slide-header">
+    <div class="slide-number">5</div>
+    <div>
+      <div class="slide-title">Installation <span>— System Requirements</span></div>
+      <div class="slide-subtitle-text">ความต้องการระบบก่อนเริ่มติดตั้ง</div>
+    </div>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div class="card card-blue">
+        <h3>💻 Hardware Requirements</h3>
+        <table>
+          <tr><th>รายการ</th><th>ขั้นต่ำ</th><th>แนะนำ</th></tr>
+          <tr><td>OS</td><td>Windows 10</td><td>Windows 11</td></tr>
+          <tr><td>RAM</td><td>8 GB</td><td>16 GB+</td></tr>
+          <tr><td>Storage</td><td>20 GB</td><td>50 GB+</td></tr>
+          <tr><td>CPU</td><td>Dual Core</td><td>Quad Core+</td></tr>
+        </table>
+      </div>
+      <div class="card card-green">
+        <h3>🛠️ Software Prerequisites</h3>
+        <ul style="line-height:2;">
+          <li>✅ <strong>Visual Studio 2022</strong> v17.8+ (Community/Pro)</li>
+          <li>✅ <strong>.NET 9 / .NET 10 SDK</strong></li>
+          <li>✅ <strong>Android SDK</strong> API 21+</li>
+          <li>✅ <strong>Android Studio</strong> (สำหรับ Emulator)</li>
+          <li>✅ <strong>Uno Platform Extension</strong> สำหรับ VS2022</li>
+          <li>✅ <strong>Java JDK 17</strong> หรือสูงกว่า</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card card-orange" style="margin-top:8px;">
+      <h3>⚠️ VS2022 Workloads ที่ต้องติดตั้ง</h3>
+      <div style="display:flex; flex-wrap:wrap; margin-top:8px;">
+        <span class="badge badge-blue">.NET Multi-platform App UI</span>
+        <span class="badge badge-blue">Mobile Development with .NET</span>
+        <span class="badge badge-blue">Universal Windows Platform</span>
+        <span class="badge badge-green">ASP.NET and Web Development</span>
+        <span class="badge badge-green">WebAssembly Build Tools</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Uno Platform Presentation</span>
+    <span>Slide 5 / 12</span>
+  </div>
+</div>
+
+<!-- ===== SLIDE 6: INSTALLATION STEPS ===== -->
+<div class="slide slide-content">
+  <div class="slide-header">
+    <div class="slide-number">6</div>
+    <div>
+      <div class="slide-title">Installation <span>— Step-by-Step Setup</span></div>
+      <div class="slide-subtitle-text">ขั้นตอนติดตั้งแบบละเอียด</div>
+    </div>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>ติดตั้ง Visual Studio 2022</h4>
+            <p>ดาวน์โหลดจาก visualstudio.microsoft.com เลือก Workload: ".NET Multi-platform App UI development"</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>ติดตั้ง Uno Platform Extension</h4>
+            <p>VS2022 → Extensions → Manage Extensions → ค้นหา "Uno Platform" → Install</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>สร้าง Project ใหม่</h4>
+            <p>New Project → Uno Platform App → เลือก Platform: Android → Create</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>ติดตั้ง Android Studio + Emulator</h4>
+            <p>ดาวน์โหลด Android Studio → AVD Manager → สร้าง Pixel 7 API 34 Emulator</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h4>ติดตั้ง Uno Templates (CLI)</h4>
+            <div class="code-block" style="margin-top:8px; font-size:12px;">
+<span class="code-comment"># ติดตั้ง Uno Templates</span>
+dotnet new install Uno.Templates
+
+<span class="code-comment"># สร้าง project ใหม่ผ่าน CLI</span>
+dotnet new unoapp -o MyApp \
+  --platforms android
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <h4>Run บน Emulator</h4>
+            <p>เปิด Emulator → VS2022 เลือก Target: Android Emulator → กด F5</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Uno Platform Presentation</span>
+    <span>Slide 6 / 12</span>
+  </div>
+</div>
+
+<!-- ===== SLIDE 7: DEMO APP ===== -->
+<div class="slide slide-content">
+  <div class="slide-header">
+    <div class="slide-number">7</div>
+    <div>
+      <div class="slide-title">Demo App <span>— SmartHealth</span></div>
+      <div class="slide-subtitle-text">แอปติดตามสุขภาพ ทำงานร่วมกับ ASP.NET Core API</div>
+    </div>
+  </div>
+  <div class="slide-body">
+    <div class="grid-3">
+      <div class="card card-blue">
+        <h3>🏠 Home Page</h3>
+        <p>หน้าแรก แสดง logo และปุ่มเข้าสู่ระบบ</p>
+        <div style="margin-top:8px;">
+          <span class="badge badge-blue">Navigation</span>
+          <span class="badge badge-green">XAML UI</span>
+        </div>
+      </div>
+      <div class="card card-green">
+        <h3>🔐 Login / Register</h3>
+        <p>ยืนยันตัวตนด้วย JWT Token เชื่อมกับ API</p>
+        <div style="margin-top:8px;">
+          <span class="badge badge-blue">HTTP Client</span>
+          <span class="badge badge-purple">JWT Auth</span>
+        </div>
+      </div>
+      <div class="card card-purple">
+        <h3>📊 Dashboard</h3>
+        <p>สรุปข้อมูลสุขภาพ น้ำหนัก น้ำดื่ม การออกกำลังกาย</p>
+        <div style="margin-top:8px;">
+          <span class="badge badge-purple">Data Binding</span>
+          <span class="badge badge-green">MVUX</span>
+        </div>
+      </div>
+      <div class="card card-orange">
+        <h3>⚖️ Weight Tracker</h3>
+        <p>บันทึก-ดูประวัติ-ลบน้ำหนัก พร้อม CRUD operations</p>
+        <div style="margin-top:8px;">
+          <span class="badge badge-orange">CRUD</span>
+          <span class="badge badge-blue">ItemsControl</span>
+        </div>
+      </div>
+      <div class="card" style="border-left: 4px solid #63b3ed;">
+        <h3>💧 Water Tracker</h3>
+        <p>บันทึกปริมาณน้ำดื่มรายวัน</p>
+        <div style="margin-top:8px;">
+          <span class="badge badge-blue">REST API</span>
+          <span class="badge badge-green">List View</span>
+        </div>
+      </div>
+      <div class="card card-green">
+        <h3>🏃 Exercise Tracker</h3>
+        <p>บันทึกประเภทกิจกรรม ระยะเวลา แคลอรี่</p>
+        <div style="margin-top:8px;">
+          <span class="badge badge-purple">ComboBox</span>
+          <span class="badge badge-orange">Delete</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:8px; background: rgba(79,172,254,0.05); border-color: #4facfe22;">
+      <p style="text-align:center; color:#718096; font-size:14px;">
+        🔗 &nbsp; Backend: ASP.NET Core Web API + SQL Server LocalDB &nbsp;|&nbsp;
+        Auth: JWT Bearer Token &nbsp;|&nbsp; Platform: Android Emulator (Pixel 7 API 34)
+      </p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Uno Platform Presentation</span>
+    <span>Slide 7 / 12</span>
+  </div>
+</div>
+
+<!-- ===== SLIDE 8: CODE DEMO ===== -->
+<div class="slide slide-content">
+  <div class="slide-header">
+    <div class="slide-number">8</div>
+    <div>
+      <div class="slide-title">Demo App <span>— Code Structure</span></div>
+      <div class="slide-subtitle-text">ตัวอย่าง Code ที่ใช้จริงใน SmartHealth</div>
+    </div>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div>
+        <p class="section-label">XAML — LoginPage.xaml</p>
+        <div class="code-block">
+<span class="code-comment">&lt;!-- หน้า Login ใช้ XAML --&gt;</span>
+<span class="code-keyword">&lt;Page</span> x:Class=<span class="code-string">"SmartHealth.Presentation.LoginPage"</span>
+      Background=<span class="code-string">"#1565C0"</span><span class="code-keyword">&gt;</span>
+  <span class="code-keyword">&lt;Border</span> Background=<span class="code-string">"White"</span> CornerRadius=<span class="code-string">"16"</span><span class="code-keyword">&gt;</span>
+    <span class="code-keyword">&lt;TextBox</span>
+      Text=<span class="code-string">"{Binding Email, Mode=TwoWay}"</span>
+      PlaceholderText=<span class="code-string">"กรอก Email"</span><span class="code-keyword">/&gt;</span>
+    <span class="code-keyword">&lt;Button</span>
+      Content=<span class="code-string">"เข้าสู่ระบบ"</span>
+      Command=<span class="code-string">"{Binding LoginCommand}"</span><span class="code-keyword">/&gt;</span>
+  <span class="code-keyword">&lt;/Border&gt;</span>
+<span class="code-keyword">&lt;/Page&gt;</span>
+        </div>
+      </div>
+      <div>
+        <p class="section-label">C# — LoginModel.cs (MVUX Pattern)</p>
+        <div class="code-block">
+<span class="code-keyword">public partial class</span> <span class="code-class">LoginModel</span> : <span class="code-class">ObservableObject</span>
+{
+  [<span class="code-class">ObservableProperty</span>]
+  <span class="code-keyword">private string</span> email = <span class="code-string">""</span>;
+
+  [<span class="code-class">RelayCommand</span>]
+  <span class="code-keyword">private async</span> Task <span class="code-class">Login</span>()
+  {
+    <span class="code-keyword">var</span> result = <span class="code-keyword">await</span> _api.LoginAsync(
+      <span class="code-keyword">new</span> <span class="code-class">LoginDto</span> { Email = Email }
+    );
+    <span class="code-keyword">if</span> (result != <span class="code-keyword">null</span>)
+      <span class="code-keyword">await</span> _navigator
+        .NavigateViewModelAsync&lt;<span class="code-class">DashboardModel</span>&gt;(<span class="code-keyword">this</span>);
+  }
+}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Uno Platform Presentation</span>
+    <span>Slide 8 / 12</span>
+  </div>
+</div>
+
+<!-- ===== SLIDE 9: COMPARISON TABLE ===== -->
+<div class="slide slide-content">
+  <div class="slide-header">
+    <div class="slide-number">9</div>
+    <div>
+      <div class="slide-title">Framework Analysis <span>— Uno vs Flutter vs MAUI</span></div>
+      <div class="slide-subtitle-text">เปรียบเทียบ Framework ยอดนิยม</div>
+    </div>
+  </div>
+  <div class="slide-body">
+    <div class="card">
+      <table>
+        <tr>
+          <th>หัวข้อ</th>
+          <th>🖥️ Uno Platform</th>
+          <th>🐦 Flutter</th>
+          <th>🍎 .NET MAUI</th>
+        </tr>
+        <tr>
+          <td><strong>ภาษา</strong></td>
+          <td>C# + XAML / Blazor</td>
+          <td>Dart</td>
+          <td>C# + XAML</td>
+        </tr>
+        <tr>
+          <td><strong>Platform</strong></td>
+          <td>Android, iOS, Win, Mac, Web, Linux</td>
+          <td>Android, iOS, Win, Web</td>
+          <td>Android, iOS, Win, Mac</td>
+        </tr>
+        <tr>
+          <td><strong>Performance</strong></td>
+          <td>ดี (Native + Skia)</td>
+          <td>ดีมาก (Skia native)</td>
+          <td>ดี (Native controls)</td>
+        </tr>
+        <tr>
+          <td><strong>UI Approach</strong></td>
+          <td>WinUI 3 API</td>
+          <td>Custom Widget system</td>
+          <td>Native controls</td>
+        </tr>
+        <tr>
+          <td><strong>Learning Curve</strong></td>
+          <td>ปานกลาง (ต้องรู้ C#)</td>
+          <td>ง่าย-ปานกลาง</td>
+          <td>ปานกลาง</td>
+        </tr>
+        <tr>
+          <td><strong>Community</strong></td>
+          <td>เล็ก กำลังเติบโต</td>
+          <td>ใหญ่มาก</td>
+          <td>กลาง</td>
+        </tr>
+        <tr>
+          <td><strong>Hot Reload</strong></td>
+          <td>✅ รองรับ</td>
+          <td>✅ รองรับ (เร็วกว่า)</td>
+          <td>✅ รองรับ</td>
+        </tr>
+        <tr>
+          <td><strong>เหมาะกับ</strong></td>
+          <td>.NET Developer, Enterprise</td>
+          <td>ทุกคน, Startup</td>
+          <td>.NET Mobile app</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Uno Platform Presentation</span>
+    <span>Slide 9 / 12</span>
+  </div>
+</div>
+
+<!-- ===== SLIDE 10: STRENGTHS & WEAKNESSES ===== -->
+<div class="slide slide-content">
+  <div class="slide-header">
+    <div class="slide-number">10</div>
+    <div>
+      <div class="slide-title">Framework Analysis <span>— Strengths & Limitations</span></div>
+      <div class="slide-subtitle-text">จุดแข็งและข้อจำกัดของ Uno Platform</div>
+    </div>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div>
+        <p class="section-label" style="color:#68d391;">✅ Strengths — จุดแข็ง</p>
+        <div class="card card-green">
+          <ul style="line-height:2.2;">
+            <li>🔁 <strong>Code sharing สูงมาก</strong> — shared project ทำงานทุก platform</li>
+            <li>🏢 <strong>Enterprise-ready</strong> — DI, Configuration, Logging built-in</li>
+            <li>🌐 <strong>Web support (WASM)</strong> — deploy เป็น web app ได้เลย</li>
+            <li>🧰 <strong>.NET ecosystem</strong> — ใช้ NuGet packages ทั้งหมดได้</li>
+            <li>💡 <strong>Familiar to C# devs</strong> — ไม่ต้องเรียนภาษาใหม่</li>
+            <li>🎨 <strong>WinUI 3 standard</strong> — UI สอดคล้องกับ Windows</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <p class="section-label" style="color:#fc8181;">⚠️ Limitations — ข้อจำกัด</p>
+        <div class="card card-red">
+          <ul style="line-height:2.2;">
+            <li>📚 <strong>Learning curve สูง</strong> — MVUX/MVVM ซับซ้อน</li>
+            <li>🐛 <strong>Build errors บ่อย</strong> — template และ package ขัดแย้งกัน</li>
+            <li>👥 <strong>Community เล็ก</strong> — หา solution ยากกว่า Flutter</li>
+            <li>📖 <strong>Documentation กระจัดกระจาย</strong> — หาข้อมูลยาก</li>
+            <li>⏱️ <strong>Build time นาน</strong> — Android build ใช้เวลานาน</li>
+            <li>🔧 <strong>Setup ซับซ้อน</strong> — ต้องใช้ VS2022 เป็นหลัก</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Uno Platform Presentation</span>
+    <span>Slide 10 / 12</span>
+  </div>
+</div>
+
+<!-- ===== SLIDE 11: WHEN TO USE ===== -->
+<div class="slide slide-content">
+  <div class="slide-header">
+    <div class="slide-number">11</div>
+    <div>
+      <div class="slide-title">Recommendation <span>— เลือกใช้เมื่อไหร่?</span></div>
+      <div class="slide-subtitle-text">คำแนะนำการเลือก Framework</div>
+    </div>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div class="card card-green">
+        <h3>✅ เลือก Uno Platform เมื่อ...</h3>
+        <ul style="line-height:2.2;">
+          <li>ทีม <strong>มีประสบการณ์ C# / .NET</strong> อยู่แล้ว</li>
+          <li>ต้องการ deploy บน <strong>ทุก platform รวม Web</strong></li>
+          <li>พัฒนา <strong>Enterprise app</strong> ที่ต้องการ DI/Config</li>
+          <li>มี <strong>Windows Desktop app</strong> อยู่แล้วและต้องการ extend ไป Mobile</li>
+          <li>ต้องการใช้ <strong>Blazor components</strong> บน Mobile</li>
+        </ul>
+      </div>
+      <div class="card card-red">
+        <h3>❌ ไม่เลือก Uno Platform เมื่อ...</h3>
+        <ul style="line-height:2.2;">
+          <li>ทีม <strong>ไม่มีพื้นฐาน C#</strong> เลย</li>
+          <li>ต้องการ <strong>prototype เร็ว</strong> หรือ startup stage</li>
+          <li>ต้องการ <strong>community support</strong> ขนาดใหญ่</li>
+          <li>งบประมาณน้อย — Flutter ฟรี + community ใหญ่กว่า</li>
+          <li>ต้องการ <strong>UI ที่ custom มากๆ</strong> — Flutter เหมาะกว่า</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card card-blue" style="margin-top:8px;">
+      <h3>💡 สรุป</h3>
+      <p>Uno Platform เหมาะมากสำหรับ **.NET developer** ที่ต้องการ build cross-platform app โดยไม่ต้องเรียนภาษาใหม่
+      แต่ถ้าเพิ่งเริ่มต้น mobile development และไม่มีพื้นฐาน C# มาก่อน <strong>Flutter</strong> อาจเป็นตัวเลือกที่ดีกว่า</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Uno Platform Presentation</span>
+    <span>Slide 11 / 12</span>
+  </div>
+</div>
+
+<!-- ===== SLIDE 12: Q&A ===== -->
+<div class="slide slide-cover" style="background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #0f3460 100%);">
+  <div class="dots"></div>
+  <div style="font-size:72px; margin-bottom:24px;">🙋</div>
+  <h1 style="font-size:56px;">Q &amp; A</h1>
+  <p style="color:#a0aec0; font-size:20px; margin-top:16px;">ถาม-ตอบ</p>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:48px; max-width:900px;">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:28px; margin-bottom:8px;">📱</div>
+      <p style="color:#a0aec0; font-size:13px;">Demo: SmartHealth<br/>Android Emulator</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:28px; margin-bottom:8px;">🐙</div>
+      <p style="color:#a0aec0; font-size:13px;">Framework:<br/>Uno Platform 6.5</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:28px; margin-bottom:8px;">⚙️</div>
+      <p style="color:#a0aec0; font-size:13px;">Stack:<br/>.NET 10 + C# + XAML</p>
+    </div>
+  </div>
+
+  <p style="color:#4a5568; font-size:14px; margin-top:48px;">ขอบคุณที่รับชม 🙏</p>
+</div>
+
+</body>
+</html>
